@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Resort Booking</title></head>
+<body>
+  <h1>Resort Online Booking (Demo)</h1>
+  <form id="bookForm">
+    <input required name="name" placeholder="Name"/><br/>
+    <input required name="email" placeholder="Email"/><br/>
+    <select name="roomType"><option>Standard</option><option>Deluxe</option></select><br/>
+    <input type="date" name="checkIn" required /><br/>
+    <input type="date" name="checkOut" required /><br/>
+    <button>Book</button>
+  </form>
+  <pre id="resp"></pre>
+<script>
+const form=document.getElementById('bookForm');
+form.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const fd=new FormData(form);
+  const body=Object.fromEntries(fd.entries());
+  const res=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await res.json();
+  document.getElementById('resp').innerText=JSON.stringify(j, null, 2);
+});
+</script>
+</body>
+</html>
